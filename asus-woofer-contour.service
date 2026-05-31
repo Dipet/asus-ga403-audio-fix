@@ -1,0 +1,14 @@
+[Unit]
+Description=CS35L56 woofer loudness contour for ASUS GA403UM (slider-tracked bass)
+After=pipewire.service pipewire-pulse.service wireplumber.service
+Wants=pipewire-pulse.service
+PartOf=pipewire.service
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/asus-woofer-contour.sh
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=default.target
